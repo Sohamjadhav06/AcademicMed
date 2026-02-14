@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Medical & Record System | Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- --- LANDING PAGE --- -->
+    <div id="landing-view">
+        <nav>
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i> AcademicMed
+            </div>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Info</a></li>
+                <li><a href="#" class="nav-login-btn">Login</a></li>
+            </ul>
+        </nav>
+
+        <section class="landing-hero">
+            <div class="hero-left">
+                <h1>Academic Medical Appointment & Record System</h1>
+                <p>A professional healthcare demonstration platform designed for students and medical administrators to
+                    simulate patient management, doctor scheduling, and medical record tracking.</p>
+
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fa-solid fa-calendar-check" style="color: var(--primary)"></i>
+                        <span>Smart Appointment Booking</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-file-medical" style="color: var(--secondary)"></i>
+                        <span>Digital Medical Records</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-user-doctor" style="color: var(--accent)"></i>
+                        <span>Doctor Consultation Portal</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fa-solid fa-shield-halved" style="color: var(--primary-dark)"></i>
+                        <span>Admin Governance System</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 40px; border-top: 1px solid var(--border); padding-top: 20px;">
+                    <small style="color: var(--text-muted)">This is an academic demonstration project for UI/UX
+                        showcase.</small>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="auth-card">
+                    <h2>System Login</h2>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label>Username</label>
+                            <input type="text" id="username" class="form-control"
+                                placeholder="Enter Patient / Doctor / Admin" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="password" class="form-control"
+                                placeholder="Enter Patient123 / Doctor123 / Admin123" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Login As</label>
+                            <select id="role" class="form-control">
+                                <option value="patient">Patient</option>
+                                <option value="doctor">Doctor</option>
+                                <option value="admin">Administrator</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-submit">Access Dashboard</button>
+                    </form>
+                    <div style="margin-top: 20px; text-align: center; color: var(--text-muted); font-size: 0.85rem;">
+                        Demo Credentials: <br>
+                        <b>Patient / Patient123</b> <br>
+                        <b>Doctor / Doctor123</b> <br>
+                        <b>Admin / Admin123</b>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- --- PATIENT DASHBOARD --- -->
+    <div id="patient-dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar">
+            <div class="logo"><i class="fa-solid fa-user"></i> PatientPortal</div>
+            <ul class="sidebar-menu">
+                <li class="active" onclick="showSubView('patient-home')"><i class="fa-solid fa-house"></i> Overview</li>
+                <li onclick="showSubView('patient-book')"><i class="fa-solid fa-plus-circle"></i> Book Appointment</li>
+                <li onclick="showSubView('patient-records')"><i class="fa-solid fa-folder-open"></i> Medical Records
+                </li>
+                <li onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <div id="patient-home" class="sub-view">
+                <h1>Welcome Back, Patient</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>2</h3>
+                        <p>Active Appointments</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>5</h3>
+                        <p>Medical Records</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>B+</h3>
+                        <p>Blood Type</p>
+                    </div>
+                </div>
+                <h3>Recent Appointments</h3>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Doctor</th>
+                            <th>Date</th>
+                            <th>Specialty</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Dr. Rajesh Patil</td>
+                            <td>2026-02-15</td>
+                            <td>Cardiology</td>
+                            <td><span class="badge badge-success">Approved</span></td>
+                        </tr>
+                        <tr>
+                            <td>Dr. Sunita Kadam</td>
+                            <td>2026-02-20</td>
+                            <td>General Physician</td>
+                            <td><span class="badge badge-pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="patient-book" class="sub-view hidden">
+                <h2>Find a Specialist</h2>
+                <p class="text-muted" style="margin-bottom: 2rem;">Select a top doctor from our network across
+                    Maharashtra.</p>
+                <div class="doctor-grid" id="doctor-list-container">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+
+            <div id="patient-records" class="sub-view hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2>Medical Records</h2>
+                    <button class="nav-login-btn btn" style="border:none;"
+                        onclick="document.getElementById('upload-modal').style.display='flex'">Upload Report</button>
+                </div>
+                <div class="grid" id="records-list">
+                    <div class="card stat-card" style="text-align: left;">
+                        <h4>Blood Report - Jan 2026</h4>
+                        <p class="text-muted">Status: Cleared</p>
+                        <button class="badge-danger btn"
+                            style="border:none; margin-top:10px; padding:5px 10px; cursor:pointer;"
+                            onclick="this.parentElement.remove()">Delete</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- --- DOCTOR DASHBOARD --- -->
+    <div id="doctor-dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar">
+            <div class="logo"><i class="fa-solid fa-stethoscope"></i> DoctorHub</div>
+            <ul class="sidebar-menu">
+                <li class="active"><i class="fa-solid fa-calendar-check"></i> Appointments</li>
+                <li><i class="fa-solid fa-users"></i> Patient Records</li>
+                <li onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <h1>Doctor's Schedule</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>8</h3>
+                    <p>Today's Patients</p>
+                </div>
+                <div class="stat-card">
+                    <h3>12</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+            <h3>Appointment Requests</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Patient Details</th>
+                        <th>Preferred Date</th>
+                        <th>Reason</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="doctor-appointments-tbody">
+                    <!-- Dynamic Data -->
+                </tbody>
+            </table>
+            <h3 style="margin-top:40px;">Prescription Notes</h3>
+            <textarea class="form-control" style="height: 150px; margin-top: 10px;"
+                placeholder="Add clinical notes for the current patient..."></textarea>
+            <button class="btn-submit" style="width: auto; margin-top: 15px;">Save Notes</button>
+        </main>
+    </div>
+
+    <!-- --- ADMIN DASHBOARD --- -->
+    <div id="admin-dashboard" class="dashboard-layout hidden">
+        <aside class="sidebar">
+            <div class="logo"><i class="fa-solid fa-user-shield"></i> AdminPanel</div>
+            <ul class="sidebar-menu">
+                <li class="active"><i class="fa-solid fa-users-gear"></i> Manage Users</li>
+                <li><i class="fa-solid fa-user-doctor"></i> Approval Queue</li>
+                <li><i class="fa-solid fa-gear"></i> System Settings</li>
+                <li onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</li>
+            </ul>
+        </aside>
+        <main class="main-content">
+            <h1>System Overview</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>105</h3>
+                    <p>Total Users</p>
+                </div>
+                <div class="stat-card">
+                    <h3>24</h3>
+                    <p>Verified Doctors</p>
+                </div>
+            </div>
+
+            <h3>Registered Doctors List</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Doctor Name</th>
+                        <th>Experience</th>
+                        <th>Specialty</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dr. Ramesh Shinde</td>
+                        <td>12 Years</td>
+                        <td>Orthopedic</td>
+                        <td><span class="badge badge-success">Active</span></td>
+                        <td><button class="badge-danger btn"
+                                style="border:none; padding:4px 10px; cursor:pointer;">Block</button></td>
+                    </tr>
+                    <tr>
+                        <td>Dr. Anil Deshmukh</td>
+                        <td>8 Years</td>
+                        <td>Nephrology</td>
+                        <td><span class="badge badge-pending">Review</span></td>
+                        <td><button class="badge badge-success"
+                                style="border:none; padding:4px 10px; cursor:pointer;">Approve</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <button class="badge-danger btn" style="margin-top: 40px; padding: 10px 20px; border:none; cursor:pointer;"
+                onclick="confirm('Clear all logs?')">Delete Log Data</button>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <h3 id="booking-modal-title">Book Appointment</h3>
+            <form id="appointment-form" style="margin-top: 20px;">
+                <input type="hidden" id="selected-doctor-name">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Patient Full Name</label>
+                        <input type="text" id="apt-name" class="form-control" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label>Blood Group</label>
+                        <select id="apt-blood" class="form-control" required>
+                            <option value="">Select</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="form-group">
+                        <label>Birth Date</label>
+                        <input type="date" id="apt-dob" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select id="apt-gender" class="form-control" required>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Contact Number (Mandatory)</label>
+                    <input type="tel" id="apt-phone" class="form-control" required pattern="[0-9]{10}"
+                        placeholder="10 Digit Mobile">
+                </div>
+                <div class="form-group">
+                    <label>Reason for Visit</label>
+                    <textarea id="apt-reason" class="form-control" style="height: 80px;" required
+                        placeholder="E.g. Fever, Consultation, Surgery Review"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn-submit">Submit Request</button>
+                    <button type="button" class="btn btn-secondary"
+                        onclick="document.getElementById('booking-modal').style.display='none'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <h3>Upload Medical Report</h3>
+            <div class="form-group" style="margin-top: 20px;">
+                <label>File Name</label>
+                <input type="text" class="form-control" placeholder="Report Title">
+            </div>
+            <div class="form-group">
+                <label>Choose File</label>
+                <input type="file" class="form-control">
+            </div>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-submit"
+                    onclick="alert('File simulated upload successful!'); document.getElementById('upload-modal').style.display='none'">Upload</button>
+                <button class="btn btn-secondary"
+                    onclick="document.getElementById('upload-modal').style.display='none'">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="js/app.js"></script>
+</body>
+
+</html>
