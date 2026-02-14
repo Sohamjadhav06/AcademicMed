@@ -27,11 +27,5 @@ Academic_Medical_System/
     └── app.js       # UI Logic & Mock Data
 ```
 
-## 🌏 How to Host Forever (Lifetime Fix)
-1. Upload this folder to a GitHub Repository.
-2. Go to **Settings** > **Pages**.
-3. Under **Branch**, select `main` and `/ (root)`.
-4. Click **Save**.
-5. Your site will be live at `https://yourusername.github.io/Academic_Medical_System/`
-
 This static version will never "stop working" because it does not rely on a local Python server!
+
